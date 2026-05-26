@@ -571,7 +571,7 @@ body {
 }
 .detail-shimono-kana { font-size: 0.78rem; color: rgba(255,255,255,0.5); }
 
-.detail-author-card, .detail-info-card, .detail-level-card {
+.detail-author-card, .detail-info-card, .detail-level-card, .detail-gorohawase-card {
   background: var(--white);
   border-radius: 16px; padding: 1.2rem;
   box-shadow: 0 2px 8px var(--shadow);
@@ -594,6 +594,36 @@ body {
   transition: background 0.15s;
 }
 .other-poem-link:hover { background: var(--indigo); color: var(--white); }
+
+.goro-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+.goro-label {
+  font-size: 0.7rem;
+  color: var(--mist);
+  letter-spacing: 0.08em;
+  min-width: 2rem;
+  flex-shrink: 0;
+}
+.goro-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+}
+.goro-kimari {
+  color: var(--vermilion);
+  font-weight: 700;
+}
+.goro-sep {
+  color: var(--mist);
+  font-size: 0.8rem;
+  margin: 0 0.1rem;
+}
 
 .detail-section-title {
   font-size: 0.75rem; color: var(--vermilion);

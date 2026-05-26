@@ -436,6 +436,21 @@ function showDetail(poemId) {
     locCard.classList.add('hidden');
   }
 
+  // 語呂合わせ
+  const gd = GOROHAWASE[poem.id];
+  if (gd) {
+    const shimoYomi = poem.shimono_ku_kana.split(' ')[0];
+    const makeGoro = (kimariPart, shimoPart) =>
+      `<span class="goro-kimari">${kimariPart}</span>` +
+      `<span class="goro-sep">｜</span>` +
+      `${shimoPart}`;
+    document.getElementById('goro-yomi').innerHTML  = makeGoro(poem.kimari_ji, shimoYomi);
+    document.getElementById('goro-kanji').innerHTML = makeGoro(gd.kami, gd.shimo);
+    document.getElementById('detail-gorohawase-card').classList.remove('hidden');
+  } else {
+    document.getElementById('detail-gorohawase-card').classList.add('hidden');
+  }
+
   // 解説
   document.getElementById('detail-translation').textContent = poem.modern_translation;
   document.getElementById('detail-background').textContent = poem.background;
