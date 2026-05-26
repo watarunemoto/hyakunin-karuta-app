@@ -15,6 +15,50 @@ function init() {
   POEMS.forEach(p => { state.levels[p.id] = 0; });
   renderHome();
   renderPoemGrid();
+  playJokaAnimation();
+  startJokaInterval();
+}
+
+// ===== 序歌 =====
+function toggleJokaDetail() {
+  document.getElementById('joka-section').classList.toggle('expanded');
+}
+
+let jokaShimoFlip = Math.random() < 0.5;
+let jokaInterval = null;
+
+function updateJokaShimo() {
+  const el = document.getElementById('joka-shimo');
+  el.style.transition = 'opacity 0.5s ease';
+  el.style.opacity = '0';
+  setTimeout(() => {
+    const ha = jokaShimoFlip ? 'を' : 'は';
+    el.textContent = `今${ha}春べと　さくやこの花`;
+    jokaShimoFlip = !jokaShimoFlip;
+    el.style.opacity = '1';
+  }, 500);
+}
+
+function startJokaInterval() {
+  if (jokaInterval) clearInterval(jokaInterval);
+  jokaInterval = setInterval(updateJokaShimo, 10000);
+}
+
+function stopJokaInterval() {
+  if (jokaInterval) { clearInterval(jokaInterval); jokaInterval = null; }
+}
+
+function playJokaAnimation() {
+  const shimo = document.getElementById('joka-shimo');
+  shimo.style.transition = '';
+  shimo.style.opacity = '';
+  const ha = jokaShimoFlip ? 'を' : 'は';
+  shimo.textContent = `今${ha}春べと　さくやこの花`;
+  jokaShimoFlip = !jokaShimoFlip;
+  const el = document.getElementById('joka-section');
+  el.classList.remove('playing');
+  void el.offsetWidth;
+  el.classList.add('playing');
 }
 
 // ===== 画面遷移 =====
@@ -25,6 +69,8 @@ function showScreen(id) {
     document.getElementById('list-filter-select').value = state.filter;
     renderPoemGrid(state.filter);
   }
+  if (id === 'screen-home') { playJokaAnimation(); startJokaInterval(); }
+  else stopJokaInterval();
   window.scrollTo(0, 0);
 }
 
