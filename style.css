@@ -1,0 +1,567 @@
+/* ===== CSS変数 ===== */
+:root {
+  --ink: #1a1209;
+  --ink-light: #4a3728;
+  --paper: #faf6ee;
+  --paper-dark: #f0e8d8;
+  --vermilion: #c0392b;
+  --vermilion-dark: #922b21;
+  --gold: #c9952a;
+  --gold-light: #f0d080;
+  --indigo: #2c3e6b;
+  --sage: #4a6741;
+  --mist: #8899aa;
+  --white: #ffffff;
+  --shadow: rgba(26,18,9,0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== 画面共通 ===== */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: block; }
+
+/* ===== ホーム画面 ===== */
+.home-bg {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse at 80% 10%, rgba(192,57,43,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 90%, rgba(44,62,107,0.08) 0%, transparent 50%),
+    linear-gradient(160deg, #faf6ee 0%, #f0e8d8 100%);
+}
+
+.home-content {
+  position: relative; z-index: 1;
+  max-width: 480px; margin: 0 auto;
+  padding: 3rem 1.5rem 2rem;
+  display: flex; flex-direction: column; align-items: center; gap: 2rem;
+}
+
+.home-header { text-align: center; }
+
+.home-title-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2.8rem; font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.2em;
+  text-shadow: 2px 2px 0 rgba(192,57,43,0.1);
+}
+
+.home-title-sub {
+  font-size: 1rem; color: var(--vermilion);
+  letter-spacing: 0.3em; margin-top: 0.3rem;
+  font-weight: 500;
+}
+
+.home-desc {
+  font-size: 0.9rem; color: var(--ink-light);
+  margin-top: 1rem; line-height: 1.8; text-align: center;
+}
+
+.home-stats {
+  display: flex; gap: 1.5rem;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 1.2rem 2rem;
+  box-shadow: 0 4px 20px var(--shadow);
+  width: 100%;
+}
+
+.stat-item { text-align: center; flex: 1; }
+.stat-num {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2rem; font-weight: 700;
+  color: var(--vermilion);
+}
+.stat-label { font-size: 0.75rem; color: var(--mist); margin-top: 0.2rem; }
+
+.home-buttons { display: flex; flex-direction: column; gap: 0.8rem; width: 100%; }
+
+.btn-primary {
+  width: 100%; padding: 1.1rem 2rem;
+  background: var(--vermilion);
+  color: var(--white);
+  border: none; border-radius: 12px;
+  font-size: 1.1rem; font-weight: 700;
+  font-family: 'Noto Sans JP', sans-serif;
+  cursor: pointer; letter-spacing: 0.05em;
+  box-shadow: 0 4px 16px rgba(192,57,43,0.35);
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+}
+.btn-primary:hover { background: var(--vermilion-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(192,57,43,0.45); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  width: 100%; padding: 1rem 2rem;
+  background: var(--white);
+  color: var(--indigo);
+  border: 2px solid var(--indigo);
+  border-radius: 12px;
+  font-size: 1rem; font-weight: 700;
+  font-family: 'Noto Sans JP', sans-serif;
+  cursor: pointer; letter-spacing: 0.05em;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+}
+.btn-secondary:hover { background: var(--indigo); color: var(--white); }
+
+.btn-icon { font-size: 1.2rem; }
+
+.home-filter { width: 100%; }
+.filter-label { font-size: 0.8rem; color: var(--mist); margin-bottom: 0.6rem; letter-spacing: 0.1em; }
+.filter-buttons { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.filter-btn {
+  padding: 0.4rem 0.9rem;
+  border: 1.5px solid var(--paper-dark);
+  background: var(--white);
+  border-radius: 20px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  color: var(--ink-light);
+  transition: all 0.15s;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--indigo); color: var(--white); border-color: var(--indigo);
+}
+
+/* ===== トレーニング画面 ===== */
+.training-header {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--white);
+  box-shadow: 0 2px 8px var(--shadow);
+  position: sticky; top: 0; z-index: 10;
+}
+
+.back-btn {
+  background: none; border: none;
+  color: var(--ink-light); cursor: pointer;
+  font-size: 0.9rem; white-space: nowrap;
+  font-family: 'Noto Sans JP', sans-serif;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+.back-btn:hover { background: var(--paper-dark); }
+
+.progress-area { flex: 1; }
+.progress-bar-wrap {
+  height: 8px; background: var(--paper-dark);
+  border-radius: 4px; overflow: hidden; margin-bottom: 0.2rem;
+}
+.progress-bar {
+  height: 100%; background: linear-gradient(90deg, var(--sage), var(--gold));
+  border-radius: 4px; transition: width 0.5s ease;
+  width: 0%;
+}
+.progress-text { font-size: 0.75rem; color: var(--mist); }
+
+.streak-badge {
+  background: var(--vermilion);
+  color: var(--white);
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.85rem; font-weight: 700;
+  white-space: nowrap;
+}
+
+.question-area { padding: 1.5rem 1.2rem; max-width: 600px; margin: 0 auto; }
+
+.question-label {
+  font-size: 0.75rem; color: var(--mist);
+  letter-spacing: 0.15em; margin-bottom: 0.8rem;
+  text-align: center;
+}
+
+.question-poem {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.6rem; line-height: 1.8;
+  text-align: center;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 1.5rem 1.2rem;
+  box-shadow: 0 4px 16px var(--shadow);
+  margin-bottom: 0.6rem;
+  min-height: 5rem;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.question-poem .kimari { color: var(--vermilion); font-weight: 700; }
+
+.question-kana {
+  text-align: center; font-size: 0.82rem;
+  color: var(--mist); margin-bottom: 1rem;
+}
+
+.timer-display { margin-bottom: 1.2rem; }
+.timer-bar-wrap {
+  height: 4px; background: var(--paper-dark); border-radius: 2px; overflow: hidden;
+}
+.timer-bar {
+  height: 100%; width: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--vermilion));
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+.choices-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.choice-btn {
+  padding: 1rem 0.8rem;
+  background: var(--white);
+  border: 2px solid var(--paper-dark);
+  border-radius: 12px;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.9rem; line-height: 1.6;
+  text-align: center; cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 2px 8px var(--shadow);
+  color: var(--ink);
+}
+.choice-btn:hover { border-color: var(--indigo); background: #f0f4ff; transform: translateY(-2px); }
+.choice-btn.correct { background: #e8f5e9; border-color: var(--sage); color: var(--sage); }
+.choice-btn.wrong { background: #fdecea; border-color: var(--vermilion); color: var(--vermilion); }
+.choice-btn:disabled { cursor: default; transform: none; }
+
+/* 結果エリア */
+.result-area { padding: 1.2rem; max-width: 600px; margin: 0 auto; }
+.result-area.hidden { display: none; }
+
+.result-badge {
+  text-align: center; font-size: 3rem; margin-bottom: 0.4rem;
+}
+.result-speed {
+  text-align: center; font-size: 1rem; color: var(--gold);
+  font-weight: 700; margin-bottom: 1rem;
+  letter-spacing: 0.1em;
+}
+
+.result-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px var(--shadow);
+  margin-bottom: 1.2rem;
+}
+
+.result-poem-full { margin-bottom: 1rem; }
+.result-kamino {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem; color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+.result-kamino .kimari { color: var(--vermilion); font-weight: 700; }
+.result-shimono {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem; color: var(--indigo);
+}
+
+.result-author {
+  font-size: 0.85rem; color: var(--mist);
+  border-top: 1px solid var(--paper-dark);
+  padding-top: 0.8rem; margin: 0.8rem 0;
+  font-weight: 700;
+}
+
+.result-translation {
+  font-size: 0.9rem; color: var(--ink-light);
+  line-height: 1.7; margin-bottom: 0.8rem;
+}
+
+.result-background {
+  font-size: 0.85rem; color: var(--mist);
+  line-height: 1.7;
+  border-top: 1px solid var(--paper-dark);
+  padding-top: 0.8rem;
+}
+
+.btn-card-link {
+  display: block; width: 100%;
+  margin-top: 1rem; padding: 0.7rem;
+  background: none; border: 1.5px solid var(--indigo);
+  color: var(--indigo); border-radius: 8px;
+  font-size: 0.85rem; cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  transition: all 0.15s;
+}
+.btn-card-link:hover { background: var(--indigo); color: var(--white); }
+
+.btn-next {
+  width: 100%; padding: 1rem;
+  background: var(--vermilion); color: var(--white);
+  border: none; border-radius: 12px;
+  font-size: 1rem; font-weight: 700;
+  cursor: pointer; font-family: 'Noto Sans JP', sans-serif;
+  box-shadow: 0 4px 16px rgba(192,57,43,0.3);
+  transition: all 0.2s;
+}
+.btn-next:hover { background: var(--vermilion-dark); transform: translateY(-2px); }
+
+/* ===== 歌カード一覧 ===== */
+.list-header {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--white);
+  box-shadow: 0 2px 8px var(--shadow);
+  position: sticky; top: 0; z-index: 10;
+}
+
+.list-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem; flex: 1;
+}
+
+.list-filter select {
+  padding: 0.4rem 0.6rem;
+  border: 1.5px solid var(--paper-dark);
+  border-radius: 8px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.82rem; background: var(--white);
+  color: var(--ink); cursor: pointer;
+}
+
+.poem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.8rem;
+  padding: 1rem;
+}
+
+.poem-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px var(--shadow);
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+  position: relative;
+}
+.poem-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px var(--shadow); border-color: var(--indigo); }
+
+.poem-card-num {
+  font-size: 0.7rem; color: var(--mist); margin-bottom: 0.3rem;
+}
+.poem-card-kimari {
+  font-size: 0.7rem; color: var(--vermilion);
+  font-weight: 700; margin-bottom: 0.4rem;
+  letter-spacing: 0.05em;
+}
+.poem-card-poem {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.82rem; line-height: 1.6;
+  color: var(--ink); margin-bottom: 0.6rem;
+}
+.poem-card-author { font-size: 0.72rem; color: var(--mist); }
+
+.level-badge {
+  position: absolute; top: 0.6rem; right: 0.6rem;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 700;
+}
+.level-0 { background: var(--paper-dark); color: var(--mist); }
+.level-1 { background: #fff3cd; color: #856404; }
+.level-2 { background: #d1ecf1; color: #0c5460; }
+.level-3 { background: #d4edda; color: #155724; }
+.level-4 { background: var(--gold-light); color: var(--gold); }
+
+/* ===== 歌カード詳細 ===== */
+.detail-header {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--white);
+  box-shadow: 0 2px 8px var(--shadow);
+  position: sticky; top: 0; z-index: 10;
+}
+
+.detail-num {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1rem; color: var(--mist);
+  margin-left: auto;
+}
+
+.detail-content {
+  max-width: 600px; margin: 0 auto;
+  padding: 1.2rem;
+  display: flex; flex-direction: column; gap: 1rem;
+}
+
+.detail-poem-card {
+  background: linear-gradient(135deg, var(--ink) 0%, var(--indigo) 100%);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  color: var(--white);
+  position: relative; overflow: hidden;
+}
+.detail-poem-card::before {
+  content: ''; position: absolute;
+  inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.detail-kimari-badge {
+  display: inline-block;
+  background: var(--vermilion);
+  color: var(--white);
+  padding: 0.25rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem; font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: 0.1em;
+}
+
+.detail-kamino {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.3rem; line-height: 1.8;
+  margin-bottom: 0.2rem;
+}
+.detail-kamino .kimari { color: var(--gold-light); }
+.detail-kamino-kana {
+  font-size: 0.78rem; color: rgba(255,255,255,0.6);
+  margin-bottom: 0.8rem;
+}
+
+.detail-shimono {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.3rem; line-height: 1.8;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 0.2rem;
+}
+.detail-shimono-kana { font-size: 0.78rem; color: rgba(255,255,255,0.5); }
+
+.detail-author-card, .detail-info-card, .detail-level-card {
+  background: var(--white);
+  border-radius: 16px; padding: 1.2rem;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.detail-author-name {
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--indigo); margin-bottom: 0.5rem;
+}
+.detail-author-profile { font-size: 0.88rem; color: var(--ink-light); line-height: 1.7; }
+.detail-author-other { margin-top: 0.8rem; }
+.other-poem-link {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  background: var(--paper-dark);
+  border-radius: 6px;
+  font-size: 0.78rem;
+  color: var(--indigo); cursor: pointer;
+  margin: 0.2rem;
+  transition: background 0.15s;
+}
+.other-poem-link:hover { background: var(--indigo); color: var(--white); }
+
+.detail-section-title {
+  font-size: 0.75rem; color: var(--vermilion);
+  letter-spacing: 0.15em; font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.detail-translation { font-size: 0.92rem; color: var(--ink-light); line-height: 1.8; }
+.detail-background { font-size: 0.88rem; color: var(--mist); line-height: 1.8; }
+
+.detail-level-display {
+  display: flex; gap: 0.5rem; align-items: center;
+}
+.level-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--paper-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 700;
+  transition: all 0.3s;
+}
+.level-dot.filled { border-color: var(--gold); background: var(--gold-light); color: var(--gold); }
+.level-desc { font-size: 0.82rem; color: var(--mist); margin-left: 0.5rem; }
+
+/* ===== ユーティリティ ===== */
+.hidden { display: none !important; }
+
+@media (max-width: 480px) {
+  .home-title-jp { font-size: 2.2rem; }
+  .question-poem { font-size: 1.3rem; }
+  .choices-grid { grid-template-columns: 1fr; }
+  .poem-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+
+/* ===== 時代バッジ・関係性・地名（追加分） ===== */
+.detail-era-badge {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--indigo), #4a6fa5);
+  color: var(--white);
+  padding: 0.25rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.75rem; font-weight: 700;
+  margin-bottom: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.detail-relations {
+  margin-top: 0.8rem;
+  padding: 0.8rem;
+  background: var(--paper);
+  border-radius: 8px;
+  border-left: 3px solid var(--gold);
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  line-height: 1.75;
+}
+.detail-relations::before {
+  content: '🔗 同時代の関係';
+  display: block;
+  font-size: 0.72rem;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.4rem;
+}
+
+.detail-locations-card {
+  background: var(--white);
+  border-radius: 16px; padding: 1.2rem;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.location-item {
+  display: flex; flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--paper-dark);
+}
+.location-item:last-child { border-bottom: none; }
+
+.location-name {
+  font-weight: 700; font-size: 0.95rem;
+  color: var(--indigo);
+}
+.location-modern {
+  font-size: 0.78rem; color: var(--mist);
+}
+.location-desc {
+  font-size: 0.85rem; color: var(--ink-light);
+  line-height: 1.6;
+}
+.location-wiki {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--vermilion);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(192,57,43,0.3);
+  transition: border-color 0.15s;
+}
+.location-wiki:hover { border-color: var(--vermilion); }
