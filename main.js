@@ -446,6 +446,7 @@ function showDetail(poemId) {
       `${shimoPart}`;
     document.getElementById('goro-yomi').innerHTML  = makeGoro(poem.kimari_ji, shimoYomi);
     document.getElementById('goro-kanji').innerHTML = makeGoro(gd.kami, gd.shimo);
+    document.getElementById('goro-sosaku').textContent = gd.sosaku;
     document.getElementById('detail-gorohawase-card').classList.remove('hidden');
   } else {
     document.getElementById('detail-gorohawase-card').classList.add('hidden');

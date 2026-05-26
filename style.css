@@ -624,6 +624,9 @@ body {
   font-size: 0.8rem;
   margin: 0 0.1rem;
 }
+.goro-sosaku {
+  color: var(--gold);
+}
 
 .detail-section-title {
   font-size: 0.75rem; color: var(--vermilion);

@@ -75,6 +75,7 @@ const state = {
 - A案（読み）：`kimari_ji`（朱色）＋ `shimono_ku_kana` の最初のフレーズ（ひらがな）
 - B案（漢字）：`kami`（朱色）＋ `shimo`（漢字）
 - 区切りに「｜」を表示し、決まり字と下の句の対応関係を視覚的に強調
+- 創作：`sosaku` — 音韻のみ合わせた完全創作の当て字フレーズ（金色で表示）
 - `renderDetail()` 内で `GOROHAWASE[poem.id]` を参照して描画
 
 ### 序歌セクション（ホーム画面）
